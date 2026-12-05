@@ -1,0 +1,112 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">AI×業務自動化のFDE<span class="pc">（現場に入り込むエンジニア）</span></p>
+    <h1>IT担当がいなくても、<br><span class="em">止まらない業務</span>を。</h1>
+    <p class="hero-lead">受注のデジタル化、基幹システムとの連携、AIによる業務の自動化と監視。<br class="pc">中小企業の現場に入り込み、話を聞きながら「すぐ」形にします。</p>
+    <div class="hero-actions">
+      <a class="btn" href="/contact/">無料相談を申し込む</a>
+      <a class="btn btn-ghost" href="/services/">できることを見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">こんなお困りごとはありませんか</p>
+    <h2 class="section-title">「詳しい人がいない」が、いちばんのリスクです</h2>
+    <ul class="pain-list">
+      <li>FAXや電話の注文を、毎朝手で打ち込んでいる</li>
+      <li>取引先ごとにEDIや注文ファイルの形が違い、取り込みが属人化している</li>
+      <li>システムが止まっても、取り残された注文があっても、誰も気づけない</li>
+      <li>IT担当が1人（またはいない）で、その人が休むと業務が回らない</li>
+      <li>AIを使いたいが、何から手を付ければいいか分からない</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <p class="kicker">サービス</p>
+    <h2 class="section-title">できること</h2>
+    <div class="cards">
+      <a class="card" href="/services/#order">
+        <span class="card-num">01</span>
+        <h3>受注のデジタル化・基幹連携</h3>
+        <p>得意先がスマホやPCから発注できる仕組みを作り、今の基幹システムを改修せずにつなぎます。</p>
+      </a>
+      <a class="card" href="/services/#automation">
+        <span class="card-num">02</span>
+        <h3>AIによる業務の自動化</h3>
+        <p>毎日の繰り返し作業を洗い出し、AIと自動化で「人がやらなくていい作業」にします。</p>
+      </a>
+      <a class="card" href="/services/#monitoring">
+        <span class="card-num">03</span>
+        <h3>AIによる監視と事業継続</h3>
+        <p>止まった・取り残されたを自動で見張って知らせます。IT担当がいなくても、気づける会社に。</p>
+      </a>
+      <a class="card" href="/services/#flow">
+        <span class="card-num">04</span>
+        <h3>業務フロー・運用フローの整備</h3>
+        <p>例外の扱い、承認の手順、誰が何をするか。仕組みが続くための運用まで一緒に作ります。</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">進め方</p>
+    <h2 class="section-title">作ってから考える、ではなく「聞きながら作る」</h2>
+    <ol class="steps">
+      <li><span>1</span><div><h3>無料相談（30分）</h3><p>今の業務と困りごとをお聞きします。オンラインで大丈夫です。</p></div></li>
+      <li><span>2</span><div><h3>小さく試す</h3><p>いちばん効く一か所を選び、短期間で動くものを作ってお見せします。</p></div></li>
+      <li><span>3</span><div><h3>現場に入って広げる</h3><p>定例とチャットで日々の相談を受けながら、改善と自動化を積み重ねます。</p></div></li>
+      <li><span>4</span><div><h3>見張りと保守</h3><p>動き続けているかをAIと仕組みで見張り、止まったときの逃げ道も用意します。</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <p class="kicker">実績</p>
+    <h2 class="section-title">現場で動いている仕組み</h2>
+    <div class="works-mini">
+      <div class="work-mini">
+        <p class="work-tag">卸売業</p>
+        <h3>Web受注システムと基幹連携</h3>
+        <p>得意先がスマホ・PCから発注し、既存のEDIと同じ経路で基幹へ自動連携。基幹は無改修。締め・承認・監視まで運用中。</p>
+      </div>
+      <div class="work-mini">
+        <p class="work-tag">卸売業</p>
+        <h3>取引先別EDIデータの取込自動化</h3>
+        <p>取引先ごとに形式が違う受注データを、基幹へ取り込める形に自動で変換。</p>
+      </div>
+      <div class="work-mini">
+        <p class="work-tag">大学</p>
+        <h3>研究用アプリの開発・保守</h3>
+        <p>研究で使うアプリを開発し、継続して保守しています。</p>
+      </div>
+    </div>
+    <p class="more"><a href="/works/">実績をもっと見る →</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">ブログ</p>
+    <h2 class="section-title">現場で学んだこと</h2>
+    <div class="post-list">
+      {%- for post in collections.posts | limit(3) %}
+      <a class="post-item" href="{{ post.url }}">
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | jaDate }}</time>
+        <h3>{{ post.data.title }}</h3>
+        <p>{{ post.data.description }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+    <p class="more"><a href="/blog/">ブログ一覧へ →</a></p>
+  </div>
+</section>

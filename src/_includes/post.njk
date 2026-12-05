@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+<article class="post">
+  <header class="post-head">
+    <div class="wrap narrow">
+      <p class="kicker"><a href="/blog/">ブログ</a>{% for t in tags %}{% if t != "post" %}<span class="tag">#{{ t }}</span>{% endif %}{% endfor %}</p>
+      <h1>{{ title }}</h1>
+      <p class="post-meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | jaDate }}</time>｜{{ site.owner }}</p>
+    </div>
+  </header>
+  <div class="wrap narrow prose">
+    {{ content | safe }}
+  </div>
+  <div class="wrap narrow post-foot">
+    <div class="author-box">
+      <p class="author-name">この記事を書いた人：{{ site.owner }}（熊谷ITアドバイザリー）</p>
+      <p>受発注・物流の実務と、AIを使った業務の自動化・監視の本番運用に携わってきました。IT担当がいない・足りない会社の「止まらない仕組みづくり」をお手伝いしています。</p>
+      <a href="/contact/" class="btn btn-small">無料相談はこちら</a>
+    </div>
+    <p class="back"><a href="/blog/">← ブログ一覧へ</a></p>
+  </div>
+</article>

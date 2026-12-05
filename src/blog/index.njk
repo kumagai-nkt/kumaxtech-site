@@ -1,0 +1,17 @@
+---
+layout: page.njk
+title: ブログ
+kicker: BLOG
+lead: 受注のデジタル化、基幹連携、AIによる自動化と監視。現場で実際にあったことと、そこから学んだことを書いています。
+description: 中小企業の受注デジタル化・基幹連携・AIによる業務自動化と監視について、現場で学んだことを書いているブログです。
+permalink: /blog/
+---
+<div class="post-list">
+  {%- for post in collections.posts %}
+  <a class="post-item" href="{{ post.url }}">
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | jaDate }}</time>
+    <h3>{{ post.data.title }}</h3>
+    <p>{{ post.data.description }}</p>
+  </a>
+  {%- endfor %}
+</div>

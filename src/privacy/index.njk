@@ -15,7 +15,12 @@ description: 熊谷ITアドバイザリーのプライバシーポリシーで�
 <h2>4. 管理</h2>
 <p>お預かりした情報は、Google Workspace上で適切に管理し、不要になった情報は削除します。</p>
 <h2>5. アクセス解析</h2>
+{% if site.gaId %}
+<p>本サイトでは、利用状況を把握してサイトを改善するために、Google LLC のアクセス解析ツール「Google アナリティクス」を利用しています。Google アナリティクスは Cookie を使用して、閲覧したページ、滞在時間、おおよその地域、利用端末などの情報を収集します。これらの情報は個人を特定するものではなく、Google のプライバシーポリシーに基づいて管理されます。</p>
+<p>収集を望まない場合は、ブラウザの設定で Cookie を無効にするか、Google が提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noopener">オプトアウト アドオン</a>をご利用ください。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>
+{% else %}
 <p>本サイトでアクセス解析ツールを導入する場合は、本ポリシーでお知らせします。</p>
+{% endif %}
 <h2>6. 開示・訂正・削除</h2>
 <p>ご本人から、ご自身の情報の開示・訂正・削除のご依頼があった場合は、本人確認のうえ対応します。</p>
 <h2>7. お問い合わせ先</h2>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = (title + "｜" + site.name) if title else (site.name + "｜" + site.tagline) %}
+  {%- set pageTitle = ((seoTitle or title) + "｜" + site.name) if title else (site.name + "｜" + site.tagline) %}
   {%- set pageDesc = description or site.description %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDesc }}">
@@ -22,6 +22,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {%- if layout == "post.njk" %}
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | json | safe }},"description":{{ pageDesc | json | safe }},"datePublished":"{{ page.date | isoDate }}","inLanguage":"ja","mainEntityOfPage":"{{ site.url }}{{ page.url }}","image":"{{ site.url }}{{ ogImage or '/img/ogp.png' }}","author":{"@type":"Person","name":{{ site.owner | json | safe }},"url":"{{ site.url }}/about/"},"publisher":{"@type":"Organization","name":{{ site.name | json | safe }},"url":"{{ site.url }}"}}
+  {%- else %}
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":{{ site.name | json | safe }},"url":"{{ site.url }}","email":"{{ site.email }}","description":{{ site.description | json | safe }},"image":"{{ site.url }}/img/ogp.png","areaServed":"JP","founder":{"@type":"Person","name":{{ site.owner | json | safe }}},"sameAs":["{{ site.note }}"]}
+  {%- endif %}
+  </script>
   {%- if site.gaId %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gaId }}"></script>
   <script>
@@ -33,10 +40,12 @@
   {%- endif %}
 </head>
 <body>
+  <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="/"><span class="logo-mark">K</span><span class="logo-text">熊谷ITアドバイザリー</span></a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="メニュー">
+      <a class="nav-cta-sp" href="/contact/">無料相談</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="メニューを開く">
       <label for="nav-toggle" class="nav-button" aria-hidden="true"><span></span></label>
       <nav class="nav">
         <a href="/services/"{% if page.url == "/services/" %} aria-current="page"{% endif %}>サービス</a>
@@ -48,17 +57,22 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     {{ content | safe }}
   </main>
 
+  {%- if not hideCta %}
   <section class="cta-band">
     <div class="wrap">
       <p class="cta-kicker">まずは30分、困りごとを聞かせてください</p>
       <h2>「うちの業務でもできる？」から、無料でご相談いただけます。</h2>
-      <a class="btn btn-light" href="/contact/">無料相談を申し込む</a>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="{{ site.formUrl or '/contact/' }}">相談フォームを開く</a>
+        <a class="cta-sub" href="/contact/">相談の流れを先に見る</a>
+      </div>
     </div>
   </section>
+  {%- endif %}
 
   <footer class="site-footer">
     <div class="wrap footer-inner">

@@ -1,10 +1,19 @@
 ---
 layout: page.njk
 title: サービス
+seoTitle: 受注のデジタル化・AIによる業務自動化と監視
 kicker: SERVICES
 lead: 中小企業の「IT担当がいない・足りない」を、AIと仕組みで補います。大きなシステムを入れる前に、まず一か所を動かすところから始めます。
 description: 受注のデジタル化と基幹システム連携、AIによる業務の自動化・監視、業務フローの整備。熊谷ITアドバイザリーのサービス内容です。
 ---
+<nav class="page-nav" aria-label="サービスの一覧">
+  <a href="#order">受注・基幹連携</a>
+  <a href="#automation">AIで自動化</a>
+  <a href="#monitoring">監視・事業継続</a>
+  <a href="#flow">業務フロー</a>
+  <a href="#plan">契約の形</a>
+</nav>
+
 <div class="service" id="order">
   <p class="service-num">01</p>
   <h2>受注のデジタル化・基幹連携</h2>
@@ -14,6 +23,14 @@ description: 受注のデジタル化と基幹システム連携、AIによる�
     <li>締め時刻・承認ステップ・納品日の自動決定など、業務のルールに合わせて設計</li>
     <li>取引先ごとに形式が違うEDI・注文データの取込も自動化</li>
   </ul>
+  {% set rel = collections.posts | withTags(['基幹連携', 'データの正']) | limit(2) %}
+  {%- if rel.length %}
+  <div class="service-posts">
+    <p>この内容の記事</p>
+    <ul>{% for p in rel %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endfor %}</ul>
+  </div>
+  {%- endif %}
+  <p class="service-cta"><a href="/contact/">注文の受け方を相談する →</a></p>
 </div>
 
 <div class="service" id="automation">
@@ -25,6 +42,14 @@ description: 受注のデジタル化と基幹システム連携、AIによる�
     <li>帳票・データの変換、集計、定期レポートの自動作成</li>
     <li>Googleフォーム・スプレッドシート・GASを使った小さな自動化</li>
   </ul>
+  {% set rel = collections.posts | withTags(['自動化の設計']) | limit(2) %}
+  {%- if rel.length %}
+  <div class="service-posts">
+    <p>この内容の記事</p>
+    <ul>{% for p in rel %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endfor %}</ul>
+  </div>
+  {%- endif %}
+  <p class="service-cta"><a href="/contact/">自動化したい作業を相談する →</a></p>
 </div>
 
 <div class="service" id="monitoring">
@@ -36,6 +61,14 @@ description: 受注のデジタル化と基幹システム連携、AIによる�
     <li>社内のPCやサーバが止まったときの「逃げ道」の用意</li>
     <li>毎日の状況をAIが短くまとめた日次サマリ</li>
   </ul>
+  {% set rel = collections.posts | withTags(['AI監視', '事業継続']) | limit(2) %}
+  {%- if rel.length %}
+  <div class="service-posts">
+    <p>この内容の記事</p>
+    <ul>{% for p in rel %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endfor %}</ul>
+  </div>
+  {%- endif %}
+  <p class="service-cta"><a href="/contact/">止まったときの不安を相談する →</a></p>
 </div>
 
 <div class="service" id="flow">
@@ -47,9 +80,17 @@ description: 受注のデジタル化と基幹システム連携、AIによる�
     <li>承認・確認のステップ、例外時の手順書づくり</li>
     <li>経営者向けの進捗報告の仕組みづくり</li>
   </ul>
+  {% set rel = collections.posts | withTags(['業務フロー']) | limit(2) %}
+  {%- if rel.length %}
+  <div class="service-posts">
+    <p>この内容の記事</p>
+    <ul>{% for p in rel %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endfor %}</ul>
+  </div>
+  {%- endif %}
+  <p class="service-cta"><a href="/contact/">業務の流れを相談する →</a></p>
 </div>
 
-<div class="service service-plan">
+<div class="service service-plan" id="plan">
   <h2>ご契約の形</h2>
   <div class="plans">
     <div class="plan">

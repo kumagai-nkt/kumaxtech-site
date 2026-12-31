@@ -18,6 +18,17 @@ layout: base.njk
       <p>受発注・物流の実務と、AIを使った業務の自動化・監視の本番運用に携わってきました。IT担当がいない・足りない会社の「止まらない仕組みづくり」をお手伝いしています。</p>
       <a href="/contact/" class="btn btn-small">無料相談はこちら</a>
     </div>
+    {%- set others = collections.posts | relatedTo(page.url, tags) | limit(2) %}
+    {%- if others.length %}
+    <div class="read-next">
+      <h2>あわせて読む</h2>
+      <ul>
+        {%- for p in others %}
+        <li><a href="{{ p.url }}">{{ p.data.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
     <p class="back"><a href="/blog/">← ブログ一覧へ</a></p>
   </div>
 </article>

@@ -7,6 +7,8 @@
 - `src/blog/YYYY-MM-DD-英語のスラッグ.md` … ブログ記事（URLは `/blog/スラッグ/`。日付の接頭辞はURLに入らない）
 - `src/_data/site.json` … サイト名・メール・問い合わせフォームのURL（`formUrl` が空なら「準備中」表示）
 - `src/css/style.css` … デザイン（紺 #14263F × オレンジ #F2A65A。日本語フォントは Noto Sans JP）
+- ページの front matter：`seoTitle`（検索結果に出すタイトル。無ければ `title`）、`hideCta: true`（下の「相談フォームを開く」の帯を出さない）
+- サービスページの「この内容の記事」は、記事の tags から自動で選ばれる
 - ビルド：`npm ci && npx @11ty/eleventy` → `_site/`
 
 ## ブログ記事の書き方（自動下書きもこれに従う）

@@ -17,7 +17,10 @@ export default function (eleventyConfig) {
     return `${dt.getFullYear()}年${dt.getMonth() + 1}月${dt.getDate()}日`;
   });
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
-  eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
+  // 著作表示の年。公開の作業はUTCで動くので、日本時間の年にそろえる
+  eleventyConfig.addGlobalData("year", () =>
+    new Intl.DateTimeFormat("en", { timeZone: "Asia/Tokyo", year: "numeric" }).format(new Date())
+  );
   // タグが1つでも一致する記事だけを返す（サービスページの「関連する記事」用）
   eleventyConfig.addFilter("withTags", (posts, tags) =>
     posts.filter((p) => (p.data.tags || []).some((t) => tags.includes(t)))
